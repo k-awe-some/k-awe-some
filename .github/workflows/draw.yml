@@ -1,0 +1,25 @@
+name: redraw the mountains
+
+on:
+  schedule:
+    - cron: "17 7 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 draw.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "Kay Nguyen"
+          git config user.email "kaynguyen.dev@gmail.com"
+          git commit -am "redraw the mountains"
+          git push
